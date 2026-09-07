@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# finolacouling.com
 
-## Getting Started
+Portfolio site for **Finola Couling** — documentary editor and TX Producer at DAZN. Credits include *Maestra*, *Deep Rising*, and *Kenny Loggins: Conviction of the Heart*.
 
-First, run the development server:
+Live at **[finolacouling.com](https://finolacouling.com)**.
+
+## Stack
+
+- **Next.js 16** (App Router) · **React 19** · TypeScript
+- **Tailwind CSS v4** via `@tailwindcss/postcss`, alongside inline styles and CSS custom properties in `app/globals.css`
+- **Framer Motion** for scroll-triggered reveals
+- **next/font** — Cormorant Garamond (`--font-serif`) and DM Sans (`--font-sans`)
+- Hosted on **Vercel**
+
+## Running locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build    # production build
+npm run lint     # eslint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure
 
-## Learn More
+```
+app/
+  layout.tsx           root layout, fonts, site-wide metadata
+  page.tsx             single-page composition of the section components
+  globals.css          design tokens (--bg, --accent, --serif, --sans) + responsive rules
+  work/[slug]/page.tsx statically generated film detail pages
+components/
+  Nav.tsx  Hero.tsx  Ticker.tsx  About.tsx  Work.tsx  Festivals.tsx  Contact.tsx
+  FilmDetail.tsx       layout for an individual film page
+lib/
+  films.ts             the film data that drives /work/[slug]
+public/
+  videos/hero.mp4      hero background video (19MB)
+  images/              film posters
+```
 
-To learn more about Next.js, take a look at the following resources:
+The homepage is one scrolling page; `app/page.tsx` just stacks the section components in order. Each section owns its own copy and styling.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Film data
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`lib/films.ts` is the single source of truth for the work section and the detail pages. Each entry carries credits, festivals, awards, a poster path, and per-film `gradient` / `accentColor` values used for theming that film's page. `generateStaticParams` builds a static page per `slug`, so adding a film is a matter of appending one object — no routing changes needed.
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Vercel, via CLI — there is no git integration on this project.** Pushing to GitHub does *not* deploy. To ship:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+vercel --prod
+```
+
+The Vercel project is `fin-portfolio` (team `nathanjoeldev-6149s-projects`), serving both `finolacouling.com` and `www.finolacouling.com`. `.vercel/` is gitignored.
+
+## Next steps
+
+**Rewrite the site copy in Fin's own voice**, ahead of her next job application. The current text is placeholder-grade and reads as AI-written — generic, overreaching, and light on specifics. It needs replacing with how she actually talks about her work.
+
+The lines to replace:
+
+| Location | Current copy |
+|---|---|
+| `components/Hero.tsx:112` | "Shaping stories that demand to be felt. From the depths of the ocean to the heights of the concert stage." |
+| `components/About.tsx:93-96` | "Finola Couling is a Belfast-based documentary editor and broadcast producer with a passion for telling stories that matter. Her editorial work spans human drama, music, and environmental documentary — always seeking the emotional truth beneath the surface." |
+| `components/About.tsx:127` | "The edit is where a film finds its soul." |
+| `components/Contact.tsx:112` | "...truly listens to a story, or simply want to connect." |
+| `lib/films.ts` | `description` and `longDescription` for all three films |
+
+Worth noting the film synopses in `lib/films.ts` are the longest prose on the site and the most obviously generated. They currently read like festival programme notes written by someone who hasn't seen the film — which, for an editor's portfolio, is the wrong impression. Fin's account of what she actually did on each edit would serve better than a plot summary.
+
+Also open:
+
+- The hero stats — "3+ Feature Credits", "5 Festival Circuits", "1 Jury Award" (`stats` array at the top of `components/Hero.tsx`) — should be confirmed accurate before the site goes in front of employers.
+- Contact points at `finolacouling@hotmail.com` and [IMDb](https://www.imdb.com/name/nm14613127/). Check that's the address she wants on a public site.
+
+## Notes
+
+- This repository is **public**, and includes the 19MB hero video and all film posters.
+- Commits here use a repo-local git identity (`git config --local user.email`), separate from the machine's global config.
