@@ -3,11 +3,9 @@
 import { motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 
-const stats = [
-  { num: "3+", label: "Feature Credits" },
-  { num: "5", label: "Festival Circuits" },
-  { num: "1", label: "Jury Award" },
-];
+const Title = ({ children }: { children: React.ReactNode }) => (
+  <em style={{ fontStyle: "normal", color: "var(--fg)" }}>{children}</em>
+);
 
 export default function Hero() {
   const bgRef = useRef<HTMLDivElement>(null);
@@ -36,6 +34,7 @@ export default function Hero() {
           muted
           loop
           playsInline
+          poster="/images/deep-rising.jpg"
           className="absolute inset-0 w-full h-full object-cover"
           style={{ filter: "brightness(0.28) saturate(0.6)" }}
           aria-hidden
@@ -54,69 +53,75 @@ export default function Hero() {
         aria-hidden
       />
 
-      {/* Content — bottom left */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-        className="relative z-10"
-        style={{ maxWidth: 900 }}
+        className="relative z-10 hero-row"
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "flex-end",
+          gap: 40,
+        }}
       >
-        {/* Eyebrow */}
-        <div
-          className="flex items-center"
-          style={{
-            gap: 16,
-            marginBottom: 24,
-            fontSize: 11,
-            letterSpacing: "0.28em",
-            textTransform: "uppercase",
-            color: "var(--accent)",
-            fontFamily: "var(--sans)",
-          }}
-        >
-          <span
-            style={{ display: "block", width: 40, height: 1, background: "var(--accent)", flexShrink: 0 }}
-          />
-          Documentary Editor &amp; Filmmaker
+        <div style={{ maxWidth: 820 }}>
+          {/* Eyebrow */}
+          <div
+            className="flex items-center"
+            style={{
+              gap: 16,
+              marginBottom: 24,
+              fontSize: 11,
+              letterSpacing: "0.28em",
+              textTransform: "uppercase",
+              color: "var(--accent)",
+              fontFamily: "var(--sans)",
+            }}
+          >
+            <span
+              style={{ display: "block", width: 40, height: 1, background: "var(--accent)", flexShrink: 0 }}
+            />
+            Documentary Editor
+          </div>
+
+          {/* Name */}
+          <h1
+            style={{
+              fontFamily: "var(--serif)",
+              fontSize: "clamp(72px, 9vw, 132px)",
+              fontWeight: 300,
+              lineHeight: 0.92,
+              letterSpacing: "-0.01em",
+              marginBottom: 32,
+            }}
+          >
+            Finola
+            <br />
+            <em style={{ fontStyle: "italic", color: "var(--accent)" }}>Couling</em>
+          </h1>
+
+          {/* Tagline */}
+          <p
+            style={{
+              fontSize: 16,
+              fontWeight: 300,
+              color: "var(--fg-mid)",
+              maxWidth: 520,
+              lineHeight: 1.7,
+              margin: 0,
+              fontFamily: "var(--sans)",
+            }}
+          >
+            Editor of <Title>Maestra</Title>, <Title>Deep Rising</Title> and{" "}
+            <Title>Kenny Loggins: Conviction of the Heart</Title>. Based in Belfast.
+          </p>
         </div>
-
-        {/* Name */}
-        <h1
-          style={{
-            fontFamily: "var(--serif)",
-            fontSize: "clamp(72px, 9vw, 140px)",
-            fontWeight: 300,
-            lineHeight: 0.92,
-            letterSpacing: "-0.01em",
-            marginBottom: 32,
-          }}
-        >
-          Finola
-          <br />
-          <em style={{ fontStyle: "italic", color: "var(--accent)" }}>Couling</em>
-        </h1>
-
-        {/* Tagline */}
-        <p
-          style={{
-            fontSize: 16,
-            fontWeight: 300,
-            color: "var(--fg-mid)",
-            maxWidth: 520,
-            lineHeight: 1.7,
-            marginBottom: 48,
-            fontFamily: "var(--sans)",
-          }}
-        >
-          Shaping stories that demand to be felt. From the depths of the ocean
-          to the heights of the concert stage.
-        </p>
 
         {/* CTA */}
         <a
-          href="#work"
-          className="inline-flex items-center group"
+          href="mailto:finolacouling@hotmail.com"
+          className="inline-flex items-center hero-cta"
           style={{
             gap: 12,
             color: "var(--fg)",
@@ -127,6 +132,8 @@ export default function Hero() {
             fontFamily: "var(--sans)",
             border: "1px solid rgba(255,255,255,0.2)",
             padding: "14px 28px",
+            whiteSpace: "nowrap",
+            flexShrink: 0,
             transition: "all 0.3s",
           }}
           onMouseEnter={(e) => {
@@ -140,70 +147,12 @@ export default function Hero() {
             el.style.color = "var(--fg)";
           }}
         >
-          Selected Work
-          <svg width="16" height="10" viewBox="0 0 16 10" fill="none" style={{ transition: "transform 0.3s" }}>
+          Get in touch
+          <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden>
             <path d="M1 5h14M10 1l4 4-4 4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </a>
       </motion.div>
-
-      {/* Stats — bottom right */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.6 }}
-        className="absolute z-10 flex flex-col hero-stats"
-        style={{ right: 60, bottom: 80, gap: 32, textAlign: "right" }}
-      >
-        {stats.map((s) => (
-          <div key={s.label}>
-            <div
-              style={{
-                fontFamily: "var(--serif)",
-                fontSize: 42,
-                fontWeight: 300,
-                lineHeight: 1,
-                color: "var(--fg)",
-              }}
-            >
-              {s.num}
-            </div>
-            <div
-              style={{
-                fontSize: 10,
-                letterSpacing: "0.2em",
-                textTransform: "uppercase",
-                color: "var(--fg-dim)",
-                marginTop: 4,
-                fontFamily: "var(--sans)",
-              }}
-            >
-              {s.label}
-            </div>
-          </div>
-        ))}
-      </motion.div>
-
-      {/* Scroll hint */}
-      <div
-        className="absolute z-10 flex flex-col items-center"
-        style={{ bottom: 32, left: "50%", transform: "translateX(-50%)", gap: 8, opacity: 0.4 }}
-      >
-        <div
-          style={{
-            width: 1,
-            height: 48,
-            background: "linear-gradient(to bottom, var(--fg), transparent)",
-            animation: "scrollPulse 2s ease-in-out infinite",
-          }}
-        />
-        <style>{`
-          @keyframes scrollPulse {
-            0%, 100% { opacity: 0.3; transform: scaleY(1); }
-            50% { opacity: 1; transform: scaleY(0.7); }
-          }
-        `}</style>
-      </div>
     </section>
   );
 }

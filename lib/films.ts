@@ -11,6 +11,7 @@ export type Film = {
   releaseDate: string;
   runtime?: string;
   distributor?: string;
+  streaming: string;
   festivals: string[];
   awards?: string[];
   poster: string;
@@ -27,12 +28,13 @@ export const films: Film[] = [
     role: "Editor",
     genre: "Documentary",
     description:
-      "Five women compete to lead Europe's most prestigious orchestras in a world built for men. A film about ambition, artistry, and the fight to be heard.",
+      "Five women compete to lead Europe's most prestigious orchestras. A film about ambition, artistry and the fight to be heard.",
     longDescription:
       "Maestra follows five women as they navigate the intensely competitive — and historically male-dominated — world of orchestral conducting. Over the course of a single year, the film tracks their journey through auditions, rehearsals, and performances at some of Europe's most storied concert halls. With unflinching intimacy, it captures the extraordinary talent, fierce determination, and quiet sacrifice required to claim a podium that was never meant for them. A portrait of ambition in its purest form — and of the systemic barriers that remain.",
     director: "Maggie Contreras",
     releaseDate: "January 2023",
     runtime: "90 min",
+    streaming: "MUBI",
     festivals: ["Sundance", "SXSW"],
     awards: ["Sundance World Cinema Documentary — Special Jury Award"],
     poster: "/images/maestra.jpg",
@@ -47,13 +49,14 @@ export const films: Film[] = [
     role: "Editor",
     genre: "Documentary",
     description:
-      "Narrated by Jason Momoa. An urgent investigation into deep sea mining and the hidden world we are on the verge of destroying — before we even know it exists.",
+      "Narrated by Jason Momoa. An investigation into deep sea mining and the world we are about to destroy before we know it exists.",
     longDescription:
       "Narrated by Jason Momoa, Deep Rising descends into one of Earth's last great frontiers: the deep ocean. As demand for the metals and minerals that power our green energy transition intensifies, corporations and nations are racing to mine the ocean floor — a world of extraordinary biodiversity we have barely begun to understand. The film weaves together marine biologists, Indigenous leaders, environmental lawyers, and industry insiders to reveal a story of ecological risk, corporate ambition, and the urgent question of who owns the deep. Equal parts visual wonder and investigative journalism, it is a film that reframes what we stand to lose.",
     director: "Matthieu Rytz",
     producer: "Arcadia Content",
     releaseDate: "January 2023",
     runtime: "96 min",
+    streaming: "Discovery+",
     festivals: ["Sundance", "SXSW Sydney", "Guadalajara IFF"],
     poster: "/images/deep-rising.jpg",
     gradient: "linear-gradient(160deg, #0D2137 0%, #04111e 60%)",
@@ -67,11 +70,12 @@ export const films: Film[] = [
     role: "Editor",
     genre: "Documentary",
     description:
-      "An intimate portrait of the legendary artist whose music has soundtracked generations — and the conviction that drove every note.",
+      "A portrait of the artist whose music has soundtracked five decades, and the conviction behind every note.",
     longDescription:
       "Kenny Loggins: Conviction of the Heart is a deeply personal portrait of one of America's most beloved singer-songwriters. From 'Footloose' to 'Danger Zone', from 'Return to Pooh Corner' to the environmental anthem that gives this film its name, Loggins's music has woven itself into the fabric of American life across five decades. Directed by Dori Bernstein, the film moves between rare archival footage, candid present-day conversations, and intimate performances to reveal the artist behind the hits — a man driven not by fame but by an abiding belief in the power of music to heal and transform. A celebration of craft, integrity, and a life lived in service of the song.",
     director: "Dori Bernstein",
     releaseDate: "2026",
+    streaming: "Paramount+",
     festivals: ["Hot Docs, Toronto"],
     poster: "/images/kenny-loggins.jpg",
     gradient: "linear-gradient(160deg, #5C2E0A 0%, #1a0d04 60%)",

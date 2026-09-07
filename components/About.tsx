@@ -8,14 +8,21 @@ const roles = [
   { name: "Documentary Editor", org: "Red Wolf Films", years: "2022–2025" },
 ];
 
-const skills = [
-  { title: "Documentary Edit", sub: "Feature & short-form" },
-  { title: "Narrative Structure", sub: "Character arc, pacing" },
-  { title: "Broadcast Production", sub: "Live & post, TX" },
-  { title: "Music Documentary", sub: "Concert, portrait" },
-  { title: "Avid Media Composer", sub: "DaVinci Resolve" },
-  { title: "Festival Strategy", sub: "Sundance, SXSW, Hot Docs" },
+const tools = [
+  "Avid Media Composer",
+  "DaVinci Resolve",
+  "Feature and short-form documentary",
+  "Music and concert film",
+  "Live and post broadcast",
 ];
+
+const label: React.CSSProperties = {
+  fontSize: 10,
+  letterSpacing: "0.3em",
+  textTransform: "uppercase",
+  color: "var(--accent)",
+  fontFamily: "var(--sans)",
+};
 
 export default function About() {
   const ref = useRef<HTMLDivElement>(null);
@@ -42,18 +49,7 @@ export default function About() {
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.7 }}
       >
-        <div
-          className="flex items-center"
-          style={{
-            fontSize: 10,
-            letterSpacing: "0.3em",
-            textTransform: "uppercase",
-            color: "var(--accent)",
-            marginBottom: 64,
-            gap: 16,
-            fontFamily: "var(--sans)",
-          }}
-        >
+        <div className="flex items-center" style={{ ...label, marginBottom: 48, gap: 16 }}>
           About
           <span
             style={{
@@ -70,7 +66,7 @@ export default function About() {
         <h2
           style={{
             fontFamily: "var(--serif)",
-            fontSize: "clamp(44px, 5vw, 72px)",
+            fontSize: "clamp(44px, 5vw, 64px)",
             fontWeight: 300,
             lineHeight: 1.08,
             marginBottom: 40,
@@ -86,14 +82,13 @@ export default function About() {
             fontSize: 16,
             lineHeight: 1.85,
             color: "var(--fg-mid)",
-            marginBottom: 32,
+            marginBottom: 24,
             fontFamily: "var(--sans)",
           }}
         >
-          Finola Couling is a Belfast-based documentary editor and broadcast
-          producer with a passion for telling stories that matter. Her editorial
-          work spans human drama, music, and environmental documentary — always
-          seeking the emotional truth beneath the surface.
+          Finola Couling is a Belfast-based documentary editor. Her work spans
+          human drama, music and environmental film, and has screened at
+          Sundance, SXSW and Hot Docs.
         </p>
 
         <p
@@ -105,27 +100,9 @@ export default function About() {
             fontFamily: "var(--sans)",
           }}
         >
-          Currently serving as TX Producer at DAZN, Finola brings a rigorous
-          eye for pacing, rhythm, and narrative to everything she touches —
-          skills honed through years in the cutting room on award-circuit
-          documentaries.
+          She is currently TX Producer at DAZN, after three years cutting
+          feature documentaries with Red Wolf Films.
         </p>
-
-        <blockquote
-          style={{
-            borderLeft: "2px solid var(--accent)",
-            padding: "0 0 0 24px",
-            fontFamily: "var(--serif)",
-            fontSize: 22,
-            fontStyle: "italic",
-            fontWeight: 300,
-            lineHeight: 1.5,
-            color: "var(--fg)",
-            margin: "0 0 40px",
-          }}
-        >
-          &ldquo;The edit is where a film finds its soul.&rdquo;
-        </blockquote>
 
         <a
           href="https://www.imdb.com/name/nm14613127/"
@@ -156,7 +133,7 @@ export default function About() {
           }}
         >
           View on IMDb
-          <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+          <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden>
             <path d="M1 4h10M7 1l3 3-3 3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </a>
@@ -168,95 +145,45 @@ export default function About() {
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.7, delay: 0.15 }}
       >
-        {/* Roles */}
-        <div style={{ marginBottom: 60 }}>
+        <div style={{ ...label, marginBottom: 28 }}>Roles</div>
+        {roles.map((r) => (
           <div
+            key={r.name}
+            className="flex justify-between items-baseline"
             style={{
-              fontSize: 10,
-              letterSpacing: "0.3em",
-              textTransform: "uppercase",
-              color: "var(--accent)",
-              marginBottom: 28,
-              fontFamily: "var(--sans)",
+              gap: 24,
+              padding: "18px 0",
+              borderBottom: "1px solid rgba(255,255,255,0.06)",
             }}
           >
-            Current &amp; Recent Roles
-          </div>
-          {roles.map((r) => (
-            <div
-              key={r.name}
-              className="flex justify-between items-baseline"
-              style={{
-                gap: 24,
-                padding: "18px 0",
-                borderBottom: "1px solid rgba(255,255,255,0.06)",
-              }}
-            >
-              <div>
-                <div style={{ fontSize: 15, fontWeight: 400, color: "var(--fg)", fontFamily: "var(--sans)" }}>
-                  {r.name}
-                </div>
-                <div style={{ fontSize: 12, color: "var(--accent)", letterSpacing: "0.05em", fontFamily: "var(--sans)" }}>
-                  {r.org}
-                </div>
+            <div>
+              <div style={{ fontSize: 15, fontWeight: 400, color: "var(--fg)", fontFamily: "var(--sans)" }}>
+                {r.name}
               </div>
-              <div style={{ fontSize: 12, color: "var(--fg-dim)", letterSpacing: "0.05em", flexShrink: 0, fontFamily: "var(--sans)" }}>
-                {r.years}
+              <div style={{ fontSize: 12, color: "var(--accent)", letterSpacing: "0.05em", fontFamily: "var(--sans)" }}>
+                {r.org}
               </div>
             </div>
-          ))}
-        </div>
+            <div style={{ fontSize: 12, color: "var(--fg-dim)", letterSpacing: "0.05em", flexShrink: 0, fontFamily: "var(--sans)" }}>
+              {r.years}
+            </div>
+          </div>
+        ))}
 
-        {/* Skills */}
+        <div style={{ ...label, margin: "60px 0 28px" }}>Tools</div>
         <div
           style={{
-            fontSize: 10,
-            letterSpacing: "0.3em",
-            textTransform: "uppercase",
-            color: "var(--accent)",
-            marginBottom: 28,
+            display: "flex",
+            flexDirection: "column",
+            gap: 12,
+            fontSize: 15,
+            lineHeight: 1.5,
+            color: "var(--fg-mid)",
             fontFamily: "var(--sans)",
           }}
         >
-          Craft &amp; Expertise
-        </div>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: 2,
-          }}
-        >
-          {skills.map((s) => (
-            <div
-              key={s.title}
-              style={{
-                background: "var(--bg3)",
-                padding: "20px 24px",
-                fontSize: 13,
-                color: "var(--fg-mid)",
-                letterSpacing: "0.04em",
-                transition: "all 0.2s",
-                border: "1px solid transparent",
-                fontFamily: "var(--sans)",
-                cursor: "default",
-              }}
-              onMouseEnter={(e) => {
-                const el = e.currentTarget as HTMLDivElement;
-                el.style.color = "var(--fg)";
-                el.style.borderColor = "rgba(201,169,110,0.2)";
-              }}
-              onMouseLeave={(e) => {
-                const el = e.currentTarget as HTMLDivElement;
-                el.style.color = "var(--fg-mid)";
-                el.style.borderColor = "transparent";
-              }}
-            >
-              <strong style={{ display: "block", color: "var(--fg)", fontWeight: 400, marginBottom: 4, fontSize: 14 }}>
-                {s.title}
-              </strong>
-              {s.sub}
-            </div>
+          {tools.map((t) => (
+            <div key={t}>{t}</div>
           ))}
         </div>
       </motion.div>

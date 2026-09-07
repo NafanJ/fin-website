@@ -21,7 +21,6 @@ export default function Nav() {
   const links = [
     { href: "#about", label: "About" },
     { href: "#work", label: "Work" },
-    { href: "#festivals", label: "Recognition" },
     { href: "#contact", label: "Contact" },
   ];
 

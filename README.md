@@ -35,13 +35,14 @@ app/
   globals.css          design tokens (--bg, --accent, --serif, --sans) + responsive rules
   work/[slug]/page.tsx statically generated film detail pages
 components/
-  Nav.tsx  Hero.tsx  Ticker.tsx  About.tsx  Work.tsx  Festivals.tsx  Contact.tsx
+  Nav.tsx  Hero.tsx  LogoMarquee.tsx  About.tsx  Work.tsx  Contact.tsx
   FilmDetail.tsx       layout for an individual film page
 lib/
   films.ts             the film data that drives /work/[slug]
 public/
   videos/hero.mp4      hero background video (19MB)
   images/              film posters
+  logos/               festival + streaming logos for the marquee (rendered white via CSS filter)
 ```
 
 The homepage is one scrolling page; `app/page.tsx` just stacks the section components in order. Each section owns its own copy and styling.
