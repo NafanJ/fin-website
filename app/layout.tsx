@@ -18,7 +18,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Finola Couling — Documentary Editor & Filmmaker",
+  title: "Finola Couling - Editor",
   description:
     "Portfolio of Finola Couling, documentary editor and TX Producer at DAZN. Credits include Maestra, Deep Rising, and Kenny Loggins: Conviction of the Heart.",
   openGraph: {

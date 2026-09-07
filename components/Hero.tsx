@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useEffect, useRef } from "react";
+import { MAILTO, useCopyEmail } from "@/lib/useCopyEmail";
 
 const Title = ({ children }: { children: React.ReactNode }) => (
   <em style={{ fontStyle: "normal", color: "var(--fg)" }}>{children}</em>
@@ -9,6 +10,7 @@ const Title = ({ children }: { children: React.ReactNode }) => (
 
 export default function Hero() {
   const bgRef = useRef<HTMLDivElement>(null);
+  const { copied, onClick: copyEmail } = useCopyEmail();
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -120,7 +122,9 @@ export default function Hero() {
 
         {/* CTA */}
         <a
-          href="mailto:finolacouling@hotmail.com"
+          href={MAILTO}
+          onClick={copyEmail}
+          aria-live="polite"
           className="inline-flex items-center hero-cta"
           style={{
             gap: 12,
@@ -147,10 +151,16 @@ export default function Hero() {
             el.style.color = "var(--fg)";
           }}
         >
-          Get in touch
-          <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden>
-            <path d="M1 5h14M10 1l4 4-4 4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          {copied ? "Email copied" : "Get in touch"}
+          {copied ? (
+            <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden>
+              <path d="M2 5l4 4 8-8" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          ) : (
+            <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden>
+              <path d="M1 5h14M10 1l4 4-4 4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          )}
         </a>
       </motion.div>
     </section>

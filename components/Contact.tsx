@@ -2,10 +2,13 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { EMAIL, MAILTO, useCopyEmail } from "@/lib/useCopyEmail";
 
 export default function Contact() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
+  const main = useCopyEmail();
+  const footer = useCopyEmail();
 
   return (
     <>
@@ -57,7 +60,8 @@ export default function Contact() {
             initial={{ opacity: 0, y: 10 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
-            href="mailto:finolacouling@hotmail.com"
+            href={MAILTO}
+            onClick={main.onClick}
             style={{
               fontFamily: "var(--serif)",
               fontSize: "clamp(22px, 3vw, 34px)",
@@ -81,8 +85,25 @@ export default function Contact() {
               el.style.borderColor = "rgba(255,255,255,0.15)";
             }}
           >
-            finolacouling@hotmail.com
+            {EMAIL}
           </motion.a>
+
+          <div
+            aria-live="polite"
+            style={{
+              height: 20,
+              marginTop: 16,
+              fontSize: 11,
+              letterSpacing: "0.15em",
+              textTransform: "uppercase",
+              color: "var(--accent)",
+              fontFamily: "var(--sans)",
+              opacity: main.copied ? 1 : 0,
+              transition: "opacity 0.25s",
+            }}
+          >
+            Copied to clipboard
+          </div>
         </div>
       </section>
 
@@ -112,13 +133,14 @@ export default function Contact() {
         <div className="flex items-center" style={{ gap: 32 }}>
           {[
             { href: "https://www.imdb.com/name/nm14613127/", label: "IMDb", external: true },
-            { href: "mailto:finolacouling@hotmail.com", label: "Email", external: false },
+            { href: MAILTO, label: footer.copied ? "Copied" : "Email", external: false },
           ].map((link) => (
             <a
               key={link.label}
               href={link.href}
               target={link.external ? "_blank" : undefined}
               rel={link.external ? "noopener noreferrer" : undefined}
+              onClick={link.external ? undefined : footer.onClick}
               style={{
                 fontSize: 11,
                 letterSpacing: "0.15em",
