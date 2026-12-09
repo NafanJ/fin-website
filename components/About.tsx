@@ -3,19 +3,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
-const roles = [
-  { name: "TX Producer", org: "DAZN", years: "2025–present" },
-  { name: "Documentary Editor", org: "Red Wolf Films", years: "2022–2025" },
-];
-
-const tools = [
-  "Avid Media Composer",
-  "DaVinci Resolve",
-  "Feature and short-form documentary",
-  "Music and concert film",
-  "Live and post broadcast",
-];
-
 const label: React.CSSProperties = {
   fontSize: 10,
   letterSpacing: "0.3em",
@@ -31,6 +18,7 @@ export default function About() {
   return (
     <section
       id="about"
+      aria-labelledby="about-heading"
       ref={ref}
       className="about-section"
       style={{
@@ -49,7 +37,7 @@ export default function About() {
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.7 }}
       >
-        <div className="flex items-center" style={{ ...label, marginBottom: 48, gap: 16 }}>
+        <h2 id="about-heading" className="flex items-center" style={{ ...label, margin: "0 0 48px", gap: 16, fontWeight: 400 }}>
           About
           <span
             style={{
@@ -61,22 +49,32 @@ export default function About() {
               flexShrink: 0,
             }}
           />
-        </div>
-
-        <h2
-          style={{
-            fontFamily: "var(--serif)",
-            fontSize: "clamp(44px, 5vw, 64px)",
-            fontWeight: 300,
-            lineHeight: 1.08,
-            marginBottom: 40,
-          }}
-        >
-          Stories that
-          <br />
-          <em style={{ fontStyle: "italic", color: "var(--accent)" }}>resonate</em>.
         </h2>
 
+        <figure style={{ margin: 0 }}>
+          <blockquote
+            style={{
+              fontFamily: "var(--serif)",
+              fontSize: "clamp(30px, 3.5vw, 46px)",
+              fontWeight: 300,
+              lineHeight: 1.2,
+              margin: "0 0 24px",
+            }}
+          >
+            “The purpose of a storyteller is not to tell you how to think, but to
+            give you <span style={{ color: "var(--accent)" }}>questions to think upon.</span>”
+          </blockquote>
+          <figcaption style={{ fontSize: 13, lineHeight: 1.7, color: "var(--fg-mid)", fontFamily: "var(--sans)" }}>
+            ― Brandon Sanderson, <cite>The Way of Kings</cite>
+          </figcaption>
+        </figure>
+      </motion.div>
+      <motion.div
+        initial={{ opacity: 0, y: 28 }}
+        animate={inView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.7, delay: 0.15 }}
+        style={{ alignSelf: "center" }}
+      >
         <p
           style={{
             fontSize: 16,
@@ -86,22 +84,10 @@ export default function About() {
             fontFamily: "var(--sans)",
           }}
         >
-          Finola Couling is a Belfast-based documentary editor. Her work spans
-          human drama, music and environmental film, and has screened at
-          Sundance, SXSW and Hot Docs.
-        </p>
-
-        <p
-          style={{
-            fontSize: 16,
-            lineHeight: 1.85,
-            color: "var(--fg-mid)",
-            marginBottom: 40,
-            fontFamily: "var(--sans)",
-          }}
-        >
-          She is currently TX Producer at DAZN, after three years cutting
-          feature documentaries with Red Wolf Films.
+          Finola Couling has over a decade of video and filmmaking experience,
+          from character-driven drama, promotional content and award-winning
+          documentaries, with her work screening at top film festivals across
+          the world such as Sundance, Tribeca, and SXSW.
         </p>
 
         <a
@@ -139,54 +125,6 @@ export default function About() {
         </a>
       </motion.div>
 
-      {/* Right */}
-      <motion.div
-        initial={{ opacity: 0, y: 28 }}
-        animate={inView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.7, delay: 0.15 }}
-      >
-        <div style={{ ...label, marginBottom: 28 }}>Roles</div>
-        {roles.map((r) => (
-          <div
-            key={r.name}
-            className="flex justify-between items-baseline"
-            style={{
-              gap: 24,
-              padding: "18px 0",
-              borderBottom: "1px solid rgba(255,255,255,0.06)",
-            }}
-          >
-            <div>
-              <div style={{ fontSize: 15, fontWeight: 400, color: "var(--fg)", fontFamily: "var(--sans)" }}>
-                {r.name}
-              </div>
-              <div style={{ fontSize: 12, color: "var(--accent)", letterSpacing: "0.05em", fontFamily: "var(--sans)" }}>
-                {r.org}
-              </div>
-            </div>
-            <div style={{ fontSize: 12, color: "var(--fg-dim)", letterSpacing: "0.05em", flexShrink: 0, fontFamily: "var(--sans)" }}>
-              {r.years}
-            </div>
-          </div>
-        ))}
-
-        <div style={{ ...label, margin: "60px 0 28px" }}>Tools</div>
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: 12,
-            fontSize: 15,
-            lineHeight: 1.5,
-            color: "var(--fg-mid)",
-            fontFamily: "var(--sans)",
-          }}
-        >
-          {tools.map((t) => (
-            <div key={t}>{t}</div>
-          ))}
-        </div>
-      </motion.div>
     </section>
   );
 }

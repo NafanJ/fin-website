@@ -46,7 +46,7 @@ export const films: Film[] = [
     slug: "deep-rising",
     title: "Deep Rising",
     year: "2023",
-    role: "Editor",
+    role: "Additional Editor / Assistant Editor",
     genre: "Documentary",
     description:
       "Narrated by Jason Momoa. An investigation into deep sea mining and the world we are about to destroy before we know it exists.",
@@ -77,7 +77,7 @@ export const films: Film[] = [
     releaseDate: "2026",
     streaming: "Paramount+",
     festivals: ["Hot Docs, Toronto"],
-    poster: "/images/kenny-loggins.jpg",
+    poster: "/images/kenny-loggins.webp",
     gradient: "linear-gradient(160deg, #5C2E0A 0%, #1a0d04 60%)",
     accentColor: "#d4823a",
     trailerUrl: "https://www.youtube.com/watch?v=dOW4j6mtoGA",

@@ -84,23 +84,23 @@ export default function Hero() {
             <span
               style={{ display: "block", width: 40, height: 1, background: "var(--accent)", flexShrink: 0 }}
             />
-            Documentary Editor
+            Editor &amp; Filmmaker
           </div>
 
           {/* Name */}
           <h1
             style={{
-              fontFamily: "var(--serif)",
+              fontFamily: "var(--display), sans-serif",
               fontSize: "clamp(72px, 9vw, 132px)",
-              fontWeight: 300,
+              fontWeight: 400,
               lineHeight: 0.92,
-              letterSpacing: "-0.01em",
+              letterSpacing: "0.01em",
               marginBottom: 32,
             }}
           >
             Finola
             <br />
-            <em style={{ fontStyle: "italic", color: "var(--accent)" }}>Couling</em>
+            <span style={{ color: "var(--accent)" }}>Couling</span>
           </h1>
 
           {/* Tagline */}
@@ -115,8 +115,10 @@ export default function Hero() {
               fontFamily: "var(--sans)",
             }}
           >
-            Editor of <Title>Maestra</Title>, <Title>Deep Rising</Title> and{" "}
-            <Title>Kenny Loggins: Conviction of the Heart</Title>. Based in Belfast.
+            Experienced and versatile film editor, known for <Title>Maestra</Title>{" "}
+            (2023), <Title>Deep Rising</Title> (2023) and{" "}
+            <Title>Kenny Loggins: Conviction of the Heart</Title> (2026). Based in
+            Belfast &amp; London.
           </p>
         </div>
 

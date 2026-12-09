@@ -53,7 +53,7 @@ export default function Contact() {
               fontFamily: "var(--sans)",
             }}
           >
-            Available for feature and short-form documentary editing.
+            Open to feature, short-form, and commercial editing projects.
           </motion.p>
 
           <motion.a
@@ -122,7 +122,7 @@ export default function Contact() {
       >
         <div
           style={{
-            fontFamily: "var(--serif)",
+            fontFamily: "var(--display), sans-serif",
             fontSize: 16,
             fontWeight: 400,
             color: "var(--fg-dim)",

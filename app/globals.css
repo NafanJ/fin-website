@@ -7,9 +7,11 @@
   --fg: #f0ede8;
   --fg-dim: #7a7570;
   --fg-mid: #b5b0aa;
-  --accent: #c9a96e;
+  --accent: #E8D3A7;
+  --accent-rgb: 232, 211, 167;
   --serif: var(--font-serif);
   --sans: var(--font-sans);
+  --display: var(--font-display);
 }
 
 @theme inline {

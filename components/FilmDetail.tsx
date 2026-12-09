@@ -193,8 +193,8 @@ export default function FilmDetail({ film }: { film: Film }) {
                         style={{
                           width: 64,
                           height: 64,
-                          background: "rgba(201,169,110,0.15)",
-                          border: "1px solid rgba(201,169,110,0.4)",
+                          background: "rgba(var(--accent-rgb), 0.15)",
+                          border: "1px solid rgba(var(--accent-rgb), 0.4)",
                         }}
                       >
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style={{ color: "var(--accent)", marginLeft: 3 }} aria-hidden>

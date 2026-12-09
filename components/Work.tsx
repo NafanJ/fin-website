@@ -133,8 +133,8 @@ export default function Work() {
         paddingBottom: 120,
       }}
     >
-      <div ref={ref} style={{ marginBottom: 80 }}>
-        <motion.div
+      <div ref={ref} style={{ marginBottom: 48 }}>
+        <motion.h2
           initial={{ opacity: 0, y: 10 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
@@ -144,30 +144,14 @@ export default function Work() {
             letterSpacing: "0.3em",
             textTransform: "uppercase",
             color: "var(--accent)",
-            marginBottom: 32,
+            margin: 0,
+            fontWeight: 400,
             gap: 16,
             fontFamily: "var(--sans)",
           }}
         >
           Selected Work
           <span style={{ display: "block", width: 60, height: 1, background: "var(--accent)", opacity: 0.5 }} />
-        </motion.div>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          style={{
-            fontFamily: "var(--serif)",
-            fontSize: "clamp(44px, 5vw, 64px)",
-            fontWeight: 300,
-            lineHeight: 1.05,
-            margin: 0,
-          }}
-        >
-          Three films,
-          <br />
-          <em style={{ fontStyle: "italic", color: "var(--accent)" }}>three festivals</em>.
         </motion.h2>
       </div>
 
